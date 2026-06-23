@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image: linear-gradient(
+      to right,
+      rgba(27, 42, 107, 0.025) 1px,
+      transparent 1px
+    );
+    background-size: 100% 100%;
+  }
+  /* Hairline ruled accent under the masthead */
+  ::selection {
+    background: rgba(230, 0, 126, 0.16);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Reusable components (utility compositions)
+ * ------------------------------------------------------------------ */
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-widest2 text-muted;
+  }
+  .panel {
+    @apply bg-white border border-line rounded-sharp shadow-panel;
+  }
+
+  .field-label {
+    @apply block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1;
+  }
+  .input {
+    @apply w-full bg-white border border-line rounded-sharp px-3 py-2 text-sm text-ink
+           placeholder:text-muted/70 focus:outline-none focus:border-accent
+           focus:ring-2 focus:ring-accent/25 transition;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-sharp px-4 py-2 text-sm font-semibold
+           transition select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-black;
+  }
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-accentInk;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink border border-line hover:bg-faint;
+  }
+
+  /* Star-rating tile */
+  .stat-tile {
+    @apply border border-line rounded-sharp bg-white px-3 py-3;
+  }
+  .stat-num {
+    @apply font-mono text-2xl font-semibold leading-none tabular-nums;
+  }
+  .stat-lab {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-muted;
+  }
+
+  /* Data tables */
+  .data-row {
+    @apply border-b border-line last:border-0;
+  }
+  .data-k {
+    @apply py-2 pr-4 align-top text-sm font-medium text-ink;
+  }
+  .data-v {
+    @apply py-2 align-top text-sm text-ink/90;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Plain CSS for JS-driven state (data-attributes => never purged)
+ * ------------------------------------------------------------------ */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Rating color scale on star tiles */
+[data-rating="1"] {
+  color: #c0362c;
+}
+[data-rating="2"] {
+  color: #b76e00;
+}
+[data-rating="3"] {
+  color: #9a8500;
+}
+[data-rating="4"] {
+  color: #157f4f;
+}
+[data-rating="5"] {
+  color: #0f6b43;
+}
+[data-rating=""] {
+  color: #6b6f76;
+}
+
+/* Star glyph row under the number */
+.glyph-on {
+  color: #e6a417;
+}
+.glyph-off {
+  color: #d9d6cf;
+}
+
+/* Status line */
+#status[data-state="error"] {
+  color: #c0362c;
+  font-weight: 600;
+}
+#status[data-state="loading"] {
+  color: #1b2a6b;
+}
+#status[data-state="ok"] {
+  color: #157f4f;
+}
+
+/* Benchmark flag on the facility metric value */
+[data-flag="worse"] {
+  color: #c0362c;
+  font-weight: 600;
+}
+[data-flag="better"] {
+  color: #157f4f;
+  font-weight: 600;
+}
+.flag-mark {
+  font-size: 10px;
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+
+/* Spinner */
+.spin {
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Print: the on-screen report should print cleanly as a leave-behind
+ * ------------------------------------------------------------------ */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .panel {
+    border-color: #ccc;
+    box-shadow: none;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
