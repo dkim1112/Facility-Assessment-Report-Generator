@@ -365,9 +365,7 @@
     $("careCompareLink").href = careCompareUrl(model);
 
     $("dataNote").textContent =
-      `Live data from CMS Provider Data Catalog (data.cms.gov)${model.processingDate ? " · processing date " + model.processingDate : ""}. ` +
-      `Values reflect the current CMS release and may differ from older sample snapshots.`;
-
+      `Live data from CMS Provider Data Catalog (data.cms.gov)${model.processingDate ? " · processing date " + model.processingDate : ""}. `;
     renderCharts(model);
     $("report").classList.remove("hidden");
   }
